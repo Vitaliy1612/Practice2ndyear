@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Дневник путешествий</title>
+    <!-- Исправленные пути без кириллицы -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1><img src="image/logo.png" alt="Логотип" width="40" style="vertical-align: middle;"> Дневник путешествий</h1>
+        <nav>
+            <button id="loginBtn"><img src="image/icons/login-icon.png" width="16" alt="Войти"> Войти</button>
+            <span id="userGreeting"></span>
+        </nav>
+    </header>
+
+    <main>
+        <div class="filters">
+            <input type="text" id="searchInput" placeholder="Поиск путешествий..." onkeyup="searchTrips()">
+            <select id="authorFilter" onchange="filterByAuthor(this.value)">
+                <option value="all">Все пользователи</option>
+            </select>
+            <button onclick="logout()"><img src="image/icons/logout-icon.png" width="16" alt="Выйти"> Выйти</button>
+        </div>
+
+        <div class="container">
+            <button id="addTripBtn" style="display: none;" onclick="openAddTripModal()">
+                <img src="image/icons/add-trip-icon.png" width="20" alt="Добавить"> Добавить путешествие
+            </button>
+
+            <div id="tripsList" class="trips-grid"></div>
+        </div>
+    </main>
+
+    <!-- Модальное окно входа -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <h2>Вход в систему</h2>
+            <div id="loginError" style="color: red; margin-bottom: 10px; display: none;"></div>
+            <input type="text" id="username" placeholder="Имя пользователя" autofocus>
+            <button onclick="login()">Войти</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления путешествия -->
+    <div id="addTripModal" class="modal">
+        <div class="modal-content">
+            <h2><img src="image/icons/add-trip-icon.png" width="24" alt="Добавить"> Добавить путешествие</h2>
+            <form id="tripForm">
+                <label>Название: <input type="text" id="tripTitle" required></label>
+                <label>Местоположение: <input type="text" id="location" required></label>
+                <label>Стоимость: <input type="number" id="cost" required></label>
+                <label>Описание: <textarea id="description"></textarea></label>
+                <label>Безопасность:
+                    <select id="safetyRating" required>
+                        <option value="1">Очень опасно</option>
+                        <option value="2">Опасно</option>
+                        <option value="3">Нейтрально</option>
+                        <option value="4">Безопасно</option>
+                        <option value="5">Очень безопасно</option>
+                    </select>
+                </label>
+                <label>Фото: <input type="file" id="image" accept="image/*"></label>
+                <button type="submit">Сохранить</button>
+                <button type="button" onclick="closeModals()">Отмена</button>
+            </form>
+        </div>
+    </div>
+<button id="addTripBtn" style="display: none;" onclick="openAddTripModal()">
+  <img src="image/icons/add-trip-icon.png" width="20" alt="Добавить"> Добавить путешествие
+</button>
+    <!-- Подключаем скрипты в конце тела -->
+   <script src="storage.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

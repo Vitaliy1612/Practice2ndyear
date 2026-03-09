@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой блог</title>
+    <link rel="stylesheet" href="style.css">
+	
+</head>
+<body>
+    <header>
+        <h1>Мой блог</h1>
+        <nav>
+            <span id="userInfo"></span>
+            <a href="#" id="loginLink">Войти</a>
+            <a href="#" id="registerLink">Регистрация</a>
+            <a href="#" id="logoutLink" style="display: none;">Выйти</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Модальное окно авторизации -->
+        <div id="authModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="authTitle">Авторизация</h2>
+                <form id="authForm">
+                    <input type="text" id="username" placeholder="Имя пользователя" required>
+                    <input type="password" id="password" placeholder="Пароль" required>
+                    <button type="submit" id="authSubmit">Войти</button>
+                </form>
+                <p id="switchText">Нет аккаунта? <a href="#" id="switchToRegister">Зарегистрируйтесь</a></p>
+            </div>
+        </div>
+
+        <!-- Модальное окно создания поста -->
+        <div id="postModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Новый пост</h2>
+                <form id="postForm">
+                    <textarea id="postContent" placeholder="Напишите ваш пост..." required></textarea>
+                    <input type="text" id="tags" placeholder="Теги (через запятую)">
+                    <label>
+                        <input type="checkbox" id="privatePost"> Только по запросу
+                    </label>
+                    <button type="submit">Опубликовать</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Кнопка создания поста (появляется после входа) -->
+<div id="createPostButton" style="margin: 20px 0; display: none;">
+    <button>Написать пост</button>
+</div>
+
+        <!-- Лента постов -->
+        <div id="postsContainer"></div>
+    </main>
+
+    <!-- Подключение JavaScript -->
+
+     <script src="script.js"></script>
+	 <!-- Модальное окно создания поста -->
+<div id="postModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close">&times;</
+</body>
+</html>
